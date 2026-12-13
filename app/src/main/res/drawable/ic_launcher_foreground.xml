@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <group
+        android:scaleX="0.65"
+        android:scaleY="0.65"
+        android:translateX="18.9"
+        android:translateY="18.9">
+
+        <!-- Location Pin at Top (Warm Gold) -->
+        <path
+            android:fillColor="#F4D799"
+            android:pathData="M54,10 C46.8,10 41,15.8 41,23 C41,32.5 54,44 54,44 C54,44 67,32.5 67,23 C67,15.8 61.2,10 54,10 Z M54,27.5 C51.5,27.5 49.5,25.5 49.5,23 C49.5,20.5 51.5,18.5 54,18.5 C56.5,18.5 58.5,20.5 58.5,23 C58.5,25.5 56.5,27.5 54,27.5 Z" />
+
+        <!-- Shield Outline (Emerald Green) -->
+        <path
+            android:pathData="M43,27 L24,33 L24,55 C24,74 37,90 54,96 C71,90 84,74 84,55 L84,33 L65,27"
+            android:strokeColor="#27C582"
+            android:strokeWidth="5.2"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+
+        <!-- Curved Safe Path (Teal Green) -->
+        <path
+            android:fillColor="#39D0B6"
+            android:pathData="M34,82 Q52,72 64,62 Q73,53 60,41 Q70,51 60,60 Q45,70 30,77 Z" />
+
+        <!-- Walking Person Head (Warm Gold) -->
+        <path
+            android:fillColor="#F4D799"
+            android:pathData="M51,44 m-3.8,0 a3.8,3.8 0 1,0 7.6,0 a3.8,3.8 0 1,0 -7.6,0" />
+
+        <!-- Walking Person Body (Teal Green) -->
+        <path
+            android:pathData="M50,50 L44,57 M50,50 L56,56 M50,50 L49,61 L44,71 M49,61 L55,70"
+            android:strokeColor="#39D0B6"
+            android:strokeWidth="4.0"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>
