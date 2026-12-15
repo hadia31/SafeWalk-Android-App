@@ -1,217 +1,267 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_welcome_network"
-    android:fitsSystemWindows="true"
-    android:gravity="center_horizontal"
     android:orientation="vertical"
-    android:paddingHorizontal="24dp"
-    android:paddingTop="40dp"
-    android:paddingBottom="16dp">
+    android:gravity="center_horizontal"
+    android:fitsSystemWindows="true"
+    android:background="#F3FAF7">
 
-    <!-- Single Clean App Icon Box -->
+    <!-- Top App Logo & Title Section -->
     <LinearLayout
-        android:layout_width="88dp"
-        android:layout_height="88dp"
-        android:background="@drawable/bg_logo_box"
-        android:gravity="center">
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:paddingTop="20dp"
+        android:paddingHorizontal="24dp">
+
+        <!-- App Icon Badge -->
+        <LinearLayout
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:gravity="center"
+            android:elevation="6dp"
+            android:background="@drawable/bg_green_gradient_btn">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🛡️📍"
+                android:textSize="22sp" />
+        </LinearLayout>
+
+        <!-- SafeWalk Title with Verified Badge -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="SafeWalk"
+                android:textColor="#0F172A"
+                android:textSize="30sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_marginStart="8dp"
+                android:gravity="center"
+                android:text="✓"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:background="#38BDF8" />
+        </LinearLayout>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="SW"
-            android:textColor="#10B981"
-            android:textSize="30sp"
-            android:textStyle="bold" />
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:text="Smart Safety-First Route Navigation\nChoose well-lit, crowded &amp; monitored paths"
+            android:textColor="#475569"
+            android:textSize="13sp" />
     </LinearLayout>
 
-    <!-- App Title -->
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:text="SafeWalk"
-        android:textColor="#FFFFFF"
-        android:textSize="34sp"
-        android:textStyle="bold" />
+    <!-- Center Hero Illustration Banner with Floating Badges -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginVertical="14dp"
+        android:background="#1E293B">
 
-    <!-- Subtitle -->
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:gravity="center"
-        android:lineSpacingExtra="3dp"
-        android:text="Smart Safety-First Route Navigation\nChoose well-lit, crowded &amp; monitored paths"
-        android:textColor="#94A3B8"
-        android:textSize="14sp" />
+        <!-- Street Illustration Vector -->
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:src="@drawable/safewalk_hero" />
 
-    <!-- Dark Glass Feature Card -->
+        <!-- Top Right Badge: 98/100 Safe -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="12dp"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="7dp"
+            android:background="#E615803D"
+            android:elevation="4dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="✓  "
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:textSize="14sp" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="98/100 Safe ⭐"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Well-Lit &amp; Active"
+                    android:textColor="#DCFCE7"
+                    android:textSize="10sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Middle Right Badge: Live Walk GPS Locked -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_gravity="center_vertical|end"
+            android:layout_marginEnd="12dp"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="7dp"
+            android:background="#E6EA580C"
+            android:elevation="4dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="((●)) Live Walk"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="GPS Locked"
+                android:textColor="#FFEDD5"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- Bottom Left Badge: Active SOS & Fall Alert -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_gravity="bottom|start"
+            android:layout_marginStart="12dp"
+            android:layout_marginBottom="44dp"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="7dp"
+            android:background="#F2FEF3C7"
+            android:elevation="4dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🚨 Active SOS"
+                android:textColor="#92400E"
+                android:textStyle="bold"
+                android:textSize="11sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="&amp; Fall Alert"
+                android:textColor="#78350F"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- Bottom Right Badge: Low Light Alley -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_gravity="bottom|end"
+            android:layout_marginEnd="12dp"
+            android:layout_marginBottom="12dp"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="6dp"
+            android:background="#E6334155"
+            android:elevation="4dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⚠️ Low Light Alley"
+                android:textColor="#FCA5A5"
+                android:textStyle="bold"
+                android:textSize="10sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Alternative Suggested"
+                android:textColor="#E2E8F0"
+                android:textSize="9sp" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Bottom Headline & CTA Section -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:background="@drawable/bg_glass_card"
         android:orientation="vertical"
-        android:padding="20dp">
-
-        <!-- Feature 1 -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <TextView
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:background="#133329"
-                android:gravity="center"
-                android:text="✓"
-                android:textColor="#10B981"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="0-100 Route Safety Scoring"
-                    android:textColor="#F8FAFC"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="Real-time safety ratings for every street"
-                    android:textColor="#94A3B8"
-                    android:textSize="12sp" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- Feature 2 -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <TextView
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:background="#133329"
-                android:gravity="center"
-                android:text="⇄"
-                android:textColor="#10B981"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Green Safe vs. Red Risky Routes"
-                    android:textColor="#F8FAFC"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="Avoid unlit paths and isolated areas"
-                    android:textColor="#94A3B8"
-                    android:textSize="12sp" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- Feature 3 -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <TextView
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:background="#35181E"
-                android:gravity="center"
-                android:text="SOS"
-                android:textColor="#EF4444"
-                android:textSize="11sp"
-                android:textStyle="bold" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Live GPS &amp; One-Tap Emergency SOS"
-                    android:textColor="#F8FAFC"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="Instant help alerts to trusted contacts"
-                    android:textColor="#94A3B8"
-                    android:textSize="12sp" />
-            </LinearLayout>
-        </LinearLayout>
-    </LinearLayout>
-
-    <Space
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1" />
-
-    <!-- Emerald Gradient Button -->
-    <TextView
-        android:id="@+id/btnGetStarted"
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:background="@drawable/bg_green_gradient_btn"
-        android:clickable="true"
-        android:focusable="true"
         android:gravity="center"
-        android:text="Start Safe Navigation  →"
-        android:textColor="#FFFFFF"
-        android:textSize="16sp"
-        android:textStyle="bold" />
+        android:paddingHorizontal="24dp"
+        android:paddingBottom="18dp">
 
-    <!-- Bottom Footer -->
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="Your safety is our priority"
-        android:textColor="#94A3B8"
-        android:textSize="12sp" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Walk with confidence, day or night."
+            android:textColor="#0F172A"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:text="Navigate safely with real-time crowd insights, well-lit route scoring, and instant emergency protection."
+            android:textColor="#475569"
+            android:textSize="13sp" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnGetStarted"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="16dp"
+            android:text="Start Safe Navigation  →"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:elevation="4dp"
+            android:background="@drawable/bg_green_gradient_btn" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="🛡️ Your safety is our absolute priority"
+            android:textColor="#475569"
+            android:textSize="12sp" />
+    </LinearLayout>
 
 </LinearLayout>

@@ -10,8 +10,10 @@ class WelcomeActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_welcome)
 
-        findViewById<View>(R.id.btnGetStarted).setOnClickListener {
-            startActivity(Intent(this, MainActivity::class.java))
+        val btnStart = findViewById<View>(R.id.btnGetStarted)
+        btnStart?.setOnClickListener {
+            startActivity(Intent(this, DashboardActivity::class.java))
+            finish()
         }
     }
 }

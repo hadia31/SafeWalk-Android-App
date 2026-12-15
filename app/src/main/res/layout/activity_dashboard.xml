@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:background="#F8FAFC">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="4dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Welcome, Hadia Javed"
+                android:textColor="#0F172A"
+                android:textSize="21sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnLogout"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:text="Logout"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:backgroundTint="#DC2626" />
+        </LinearLayout>
+
+        <!-- Light Emerald Status Banners -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="#ECFDF5"
+            android:padding="12dp"
+            android:text="● Status: Night Hours - Stay on Well-Lit Main Roads"
+            android:textColor="#047857"
+            android:textStyle="bold"
+            android:textSize="13sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="#F1F5F9"
+            android:padding="10dp"
+            android:text="🛡️ Tip: Auto Fall-Detection &amp; Shake SOS is Active."
+            android:textColor="#475569"
+            android:textSize="12sp" />
+
+        <!-- Center Big Red SOS Button (True Red Circle, No Purple Tint) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_marginVertical="26dp">
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnDashboardSos"
+                android:layout_width="175dp"
+                android:layout_height="175dp"
+                android:text="SOS\nTap or Fall for Alert"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_sos_circle" />
+
+            <TextView
+                android:id="@+id/tvLastAlert"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Last alert sent: Never"
+                android:textColor="#64748B"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Row 1: Safe Route & 3D SafeWalk -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="12dp">
+
+            <Button
+                android:id="@+id/btnDashSafeRoute"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:text="Safe Route"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:backgroundTint="#10B981" />
+
+            <Button
+                android:id="@+id/btnDash3DView"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:layout_marginStart="10dp"
+                android:text="3D SafeWalk"
+                android:textAllCaps="false"
+                android:textColor="#047857"
+                android:textStyle="bold"
+                android:backgroundTint="#D1FAE5" />
+        </LinearLayout>
+
+        <!-- Row 2: Contacts & Share Location -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="12dp">
+
+            <Button
+                android:id="@+id/btnDashContacts"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:text="Trusted Contacts"
+                android:textAllCaps="false"
+                android:textColor="#0F172A"
+                android:backgroundTint="#FFFFFF" />
+
+            <Button
+                android:id="@+id/btnDashLocation"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:layout_marginStart="10dp"
+                android:text="Share Location"
+                android:textAllCaps="false"
+                android:textColor="#0F172A"
+                android:backgroundTint="#FFFFFF" />
+        </LinearLayout>
+
+        <!-- Row 3: History & AI Assistant -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="12dp">
+
+            <Button
+                android:id="@+id/btnDashHistory"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:text="Emergency History"
+                android:textAllCaps="false"
+                android:textColor="#0F172A"
+                android:backgroundTint="#FFFFFF" />
+
+            <Button
+                android:id="@+id/btnDashAi"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:layout_marginStart="10dp"
+                android:text="AI Assistant"
+                android:textAllCaps="false"
+                android:textColor="#047857"
+                android:textStyle="bold"
+                android:backgroundTint="#ECFDF5" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

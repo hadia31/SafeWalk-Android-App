@@ -1,370 +1,203 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
-    android:background="#0B111E">
+    android:background="#F8FAFC">
 
-    <!-- Full-Screen Detailed Map -->
+    <!-- 1. OSMDroid Live Map -->
     <org.osmdroid.views.MapView
         android:id="@+id/mapView"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
-    <!-- Top Floating Search Card -->
+    <!-- 2. 3D Simulation WebView -->
+    <WebView
+        android:id="@+id/webView3D"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <!-- 3. Top Slim Safety Status Pill (Leaves Full Screen Open for Map & 3D) -->
     <LinearLayout
-        android:id="@+id/topCard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:layout_marginHorizontal="14dp"
-        android:layout_marginTop="10dp"
-        android:background="@drawable/bg_glass_card"
-        android:orientation="vertical"
-        android:padding="14dp">
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="#FFFFFF"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="12dp"
+        android:layout_margin="12dp"
+        android:elevation="4dp">
 
-        <RelativeLayout
-            android:layout_width="match_parent"
+        <TextView
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp">
+            android:layout_weight="1"
+            android:text="🛡️ SafeWalk Live"
+            android:textColor="#0F172A"
+            android:textStyle="bold"
+            android:textSize="16sp" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_centerVertical="true"
-                android:text="SafeWalk Navigation"
-                android:textColor="#FFFFFF"
-                android:textSize="17sp"
-                android:textStyle="bold" />
+        <TextView
+            android:id="@+id/tvSafetyScore"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="● Safe Score: --/100"
+            android:textColor="#10B981"
+            android:textStyle="bold"
+            android:textSize="12sp"
+            android:background="#ECFDF5"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4dp" />
+    </LinearLayout>
 
-            <TextView
-                android:id="@+id/tvSafetyStatus"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentEnd="true"
-                android:background="#133329"
-                android:paddingHorizontal="10dp"
-                android:paddingVertical="4dp"
-                android:text="● Safe Score: --/100"
-                android:textColor="#10B981"
-                android:textSize="12sp"
-                android:textStyle="bold" />
-        </RelativeLayout>
+    <!-- 4. Right Side Clean Floating Controls -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="74dp"
+        android:layout_marginEnd="12dp">
 
+        <Button
+            android:id="@+id/btnToggle3D"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:text="3D View"
+            android:textAllCaps="false"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#10B981" />
+
+        <Button
+            android:id="@+id/btnDarkMap"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:layout_marginTop="6dp"
+            android:text="Dark Map"
+            android:textAllCaps="false"
+            android:textSize="12sp"
+            android:textColor="#0F172A"
+            android:backgroundTint="#FFFFFF" />
+
+        <Button
+            android:id="@+id/btnMyGps"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:layout_marginTop="6dp"
+            android:text="● My GPS"
+            android:textAllCaps="false"
+            android:textSize="12sp"
+            android:textColor="#047857"
+            android:backgroundTint="#D1FAE5" />
+    </LinearLayout>
+
+    <!-- 5. Bottom Unified Navigation & Search Card -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_gravity="bottom"
+        android:background="#FFFFFF"
+        android:padding="14dp"
+        android:layout_margin="12dp"
+        android:elevation="6dp">
+
+        <!-- Search & Directions Row -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:background="#0F172A"
-            android:gravity="center_vertical"
+            android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:paddingStart="14dp"
-            android:paddingEnd="5dp">
+            android:layout_marginBottom="10dp">
 
             <EditText
                 android:id="@+id/etDestination"
                 android:layout_width="0dp"
-                android:layout_height="match_parent"
+                android:layout_height="44dp"
                 android:layout_weight="1"
-                android:background="@null"
-                android:hint="Where to? (e.g. I-10, Saddar, Lahore)"
-                android:imeOptions="actionSearch"
-                android:inputType="text"
-                android:singleLine="true"
-                android:textColor="#FFFFFF"
-                android:textColorHint="#64748B"
-                android:textSize="14sp" />
-
-            <TextView
-                android:id="@+id/btnFindRoute"
-                android:layout_width="wrap_content"
-                android:layout_height="38dp"
-                android:background="@drawable/bg_green_gradient_btn"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:paddingHorizontal="14dp"
-                android:text="Directions"
-                android:textColor="#FFFFFF"
+                android:hint="Where to? (e.g. I-10, Saddar)"
+                android:textColor="#0F172A"
+                android:textColorHint="#94A3B8"
                 android:textSize="13sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <!-- Detailed Route Safety Tag -->
-        <TextView
-            android:id="@+id/tvRouteDetails"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:background="#133329"
-            android:padding="10dp"
-            android:text="Safe Route • Well-lit, Active Walk"
-            android:textColor="#10B981"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            android:visibility="gone" />
-    </LinearLayout>
-
-    <!-- Left Floating Route Summary Pill -->
-    <LinearLayout
-        android:id="@+id/routeSummaryBanner"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/topCard"
-        android:layout_alignParentStart="true"
-        android:layout_marginStart="14dp"
-        android:layout_marginTop="12dp"
-        android:background="@drawable/bg_glass_card"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingHorizontal="14dp"
-        android:paddingVertical="10dp"
-        android:visibility="gone">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="🚶 "
-            android:textSize="18sp" />
-
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Safe Route Selected"
-                android:textColor="#FFFFFF"
-                android:textSize="13sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvDistanceDuration"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="0.0 km • 0 min"
-                android:textColor="#10B981"
-                android:textSize="12sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-    </LinearLayout>
-
-    <!-- Right Floating Map Layer & GPS Buttons -->
-    <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/topCard"
-        android:layout_alignParentEnd="true"
-        android:layout_marginTop="12dp"
-        android:layout_marginEnd="14dp"
-        android:orientation="vertical">
-
-        <TextView
-            android:id="@+id/btnToggleMap"
-            android:layout_width="115dp"
-            android:layout_height="38dp"
-            android:background="@drawable/bg_glass_card"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="Dark Map"
-            android:textColor="#FFFFFF"
-            android:textSize="12sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/btnCenterLocation"
-            android:layout_width="115dp"
-            android:layout_height="38dp"
-            android:layout_marginTop="8dp"
-            android:background="@drawable/bg_glass_card"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="◎ My GPS"
-            android:textColor="#10B981"
-            android:textSize="12sp"
-            android:textStyle="bold" />
-    </LinearLayout>
-
-    <!-- Floating Map Legend Box (Dynamic Scores) -->
-    <LinearLayout
-        android:id="@+id/legendBox"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_above="@id/quickActionRow"
-        android:layout_alignParentEnd="true"
-        android:layout_marginEnd="14dp"
-        android:layout_marginBottom="10dp"
-        android:background="@drawable/bg_glass_card"
-        android:orientation="vertical"
-        android:paddingHorizontal="12dp"
-        android:paddingVertical="8dp">
-
-        <TextView
-            android:id="@+id/tvLegendSafe"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="🟢 Safe Route (--/100)"
-            android:textColor="#10B981"
-            android:textSize="11sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/tvLegendUnsafe"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="3dp"
-            android:text="🔴 Unsafe Route (--/100)"
-            android:textColor="#EF4444"
-            android:textSize="11sp"
-            android:textStyle="bold" />
-    </LinearLayout>
-
-    <!-- Action Bar Above Bottom Card -->
-    <RelativeLayout
-        android:id="@+id/quickActionRow"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_above="@id/bottomCard"
-        android:layout_marginHorizontal="14dp"
-        android:layout_marginBottom="10dp">
-
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentStart="true"
-            android:layout_centerVertical="true"
-            android:orientation="horizontal">
-
-            <TextView
-                android:id="@+id/btnReportIncident"
-                android:layout_width="wrap_content"
-                android:layout_height="38dp"
-                android:background="@drawable/bg_glass_card"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
                 android:paddingHorizontal="12dp"
-                android:text="⚠ Report Incident"
-                android:textColor="#F8FAFC"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+                android:background="#F1F5F9" />
 
-            <TextView
-                android:id="@+id/btnShareLocation"
+            <Button
+                android:id="@+id/btnDirections"
                 android:layout_width="wrap_content"
-                android:layout_height="38dp"
+                android:layout_height="44dp"
                 android:layout_marginStart="8dp"
-                android:background="@drawable/bg_glass_card"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:paddingHorizontal="12dp"
-                android:text="Share Location"
-                android:textColor="#F8FAFC"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+                android:text="Directions"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:backgroundTint="#10B981" />
         </LinearLayout>
 
-        <!-- Glowing Circular Red SOS Button -->
-        <TextView
-            android:id="@+id/btnSos"
-            android:layout_width="58dp"
-            android:layout_height="58dp"
-            android:layout_alignParentEnd="true"
-            android:background="@drawable/bg_sos_circle"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="🚨"
-            android:textColor="#FFFFFF"
-            android:textSize="22sp"
-            android:textStyle="bold" />
-    </RelativeLayout>
-
-    <!-- Bottom Navigation Control Sheet -->
-    <LinearLayout
-        android:id="@+id/bottomCard"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:layout_margin="14dp"
-        android:background="@drawable/bg_glass_card"
-        android:orientation="vertical"
-        android:padding="16dp">
-
-        <RelativeLayout
+        <!-- Divider Line -->
+        <View
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="1dp"
+            android:background="#E2E8F0"
+            android:layout_marginBottom="10dp" />
 
-            <TextView
-                android:id="@+id/tvCurrentLocation"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Lat: 33.60426, Lon: 73.00385"
-                android:textColor="#FFFFFF"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentEnd="true"
-                android:text="● GPS LOCKED"
-                android:textColor="#10B981"
-                android:textSize="11sp"
-                android:textStyle="bold" />
-        </RelativeLayout>
-
-        <TextView
-            android:id="@+id/tvTrackingStatus"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:layout_marginBottom="12dp"
-            android:text="LIVE: GPS location active"
-            android:textColor="#94A3B8"
-            android:textSize="12sp" />
-
+        <!-- Live GPS Coordinates Row -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:weightSum="2">
+            android:layout_marginBottom="10dp">
 
             <TextView
-                android:id="@+id/btnStartTracking"
+                android:id="@+id/tvCoordinates"
                 android:layout_width="0dp"
-                android:layout_height="46dp"
-                android:layout_marginEnd="6dp"
+                android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:background="@drawable/bg_green_gradient_btn"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
+                android:text="Lat: 33.60423, Lon: 73.00390"
+                android:textColor="#0F172A"
+                android:textStyle="bold"
+                android:textSize="13sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="● GPS LOCKED"
+                android:textColor="#10B981"
+                android:textStyle="bold"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- Start & Pause Walk Buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnStartWalk"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
                 android:text="Start Live Walk"
+                android:textAllCaps="false"
                 android:textColor="#FFFFFF"
-                android:textSize="14sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:backgroundTint="#10B981" />
 
-            <TextView
-                android:id="@+id/btnStopTracking"
+            <Button
+                android:id="@+id/btnPauseWalk"
                 android:layout_width="0dp"
-                android:layout_height="46dp"
-                android:layout_marginStart="6dp"
+                android:layout_height="44dp"
                 android:layout_weight="1"
-                android:background="@drawable/bg_logo_box"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
+                android:layout_marginStart="8dp"
                 android:text="|| Pause"
-                android:textColor="#F8FAFC"
-                android:textSize="14sp"
-                android:textStyle="bold" />
+                android:textAllCaps="false"
+                android:textColor="#0F172A"
+                android:backgroundTint="#F1F5F9" />
         </LinearLayout>
     </LinearLayout>
 
-</RelativeLayout>
+</FrameLayout>

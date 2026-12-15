@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true"
+    android:background="#F1F5F9">
+
+    <!-- Emerald Green Top Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#10B981"
+        android:padding="18dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🤖 SafeWalk AI Assistant"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Send SOS Now Red Button -->
+    <Button
+        android:id="@+id/btnAiSendSos"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_margin="14dp"
+        android:text="🚨 Send SOS Now"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:backgroundTint="#DC2626" />
+
+    <!-- Scrollable Chat Bubbles Area -->
+    <ScrollView
+        android:id="@+id/scrollChat"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingHorizontal="14dp">
+
+        <LinearLayout
+            android:id="@+id/chatContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="10dp" />
+    </ScrollView>
+
+    <!-- Quick Prompts (Emerald Light Pills) -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="8dp">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnPromptFollowed"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:text="I feel followed - what should I do?"
+                android:textAllCaps="false"
+                android:textSize="12sp"
+                android:textColor="#047857"
+                android:backgroundTint="#D1FAE5" />
+
+            <Button
+                android:id="@+id/btnPromptHelplines"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:layout_marginStart="8dp"
+                android:text="Emergency Helplines (Pakistan)"
+                android:textAllCaps="false"
+                android:textSize="12sp"
+                android:textColor="#047857"
+                android:backgroundTint="#D1FAE5" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- Bottom Input Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="12dp"
+        android:background="#FFFFFF">
+
+        <EditText
+            android:id="@+id/etAiMessage"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:layout_weight="1"
+            android:hint="Ask about your safety..."
+            android:textColor="#0F172A"
+            android:textColorHint="#94A3B8"
+            android:paddingHorizontal="12dp"
+            android:background="#F1F5F9" />
+
+        <Button
+            android:id="@+id/btnAiSend"
+            android:layout_width="wrap_content"
+            android:layout_height="46dp"
+            android:layout_marginStart="8dp"
+            android:text="Send"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:backgroundTint="#10B981" />
+    </LinearLayout>
+
+</LinearLayout>

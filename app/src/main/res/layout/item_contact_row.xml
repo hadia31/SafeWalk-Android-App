@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout  xmlns:android="http://schemas.android.com/apk/res/android"
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:orientation="horizontal"
+android:gravity="center_vertical"
+android:paddingVertical="12dp"
+android:paddingHorizontal="16dp">
+
+<TextView
+    android:id="@+id/tvContactText"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:text="mama - 03214383608"
+    android:textColor="#0F172A"
+    android:textSize="15sp"
+    android:textStyle="bold" />
+
+<!-- Direct Call Icon Pill -->
+<TextView
+    android:id="@+id/btnCallContact"
+    android:layout_width="34dp"
+    android:layout_height="34dp"
+    android:gravity="center"
+    android:text="📞"
+    android:textSize="14sp"
+    android:background="#DCFCE7"
+    android:layout_marginEnd="8dp" />
+
+<!-- Delete Contact Icon Pill -->
+<TextView
+    android:id="@+id/btnDeleteContact"
+    android:layout_width="34dp"
+    android:layout_height="34dp"
+    android:gravity="center"
+    android:text="🗑️"
+    android:textSize="14sp"
+    android:background="#FEE2E2" />
+
+</LinearLayout>

@@ -1,58 +1,112 @@
 <?xml version="1.0" encoding="utf-8"?>
-<vector  xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="360dp"
-    android:height="800dp"
-    android:viewportWidth="360"
-    android:viewportHeight="800">
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp"
+    android:height="260dp"
+    android:viewportWidth="400"
+    android:viewportHeight="260">
 
+    <!-- Warm Evening Sky Background -->
     <path
-        android:fillColor="#0B111E"
-        android:pathData="M0,0 L360,0 L360,800 L0,800 Z" />
+        android:fillColor="#312E81"
+        android:pathData="M0,0 L400,0 L400,170 L0,170 Z" />
+    <path
+        android:fillColor="#F59E0B"
+        android:fillAlpha="0.35"
+        android:pathData="M0,80 L400,80 L400,170 L0,170 Z" />
 
+    <!-- Left Warm Lit Buildings & Shops -->
     <path
-        android:strokeColor="#162236"
-        android:strokeWidth="1"
-        android:pathData="M90,0 L90,800" />
+        android:fillColor="#475569"
+        android:pathData="M0,30 L95,55 L95,185 L0,210 Z" />
     <path
-        android:strokeColor="#162236"
-        android:strokeWidth="1"
-        android:pathData="M180,0 L180,800" />
+        android:fillColor="#FDE68A"
+        android:pathData="M15,65 L40,72 L40,100 L15,93 Z M52,75 L78,82 L78,108 L52,101 Z M15,115 L40,122 L40,150 L15,143 Z M52,125 L78,132 L78,158 L52,151 Z" />
     <path
-        android:strokeColor="#162236"
-        android:strokeWidth="1"
-        android:pathData="M270,0 L270,800" />
+        android:fillColor="#FBBF24"
+        android:pathData="M12,162 L82,175 L82,192 L12,205 Z" />
 
+    <!-- Background Mid Buildings -->
     <path
-        android:strokeColor="#162236"
-        android:strokeWidth="1"
-        android:pathData="M0,200 L360,200" />
+        android:fillColor="#64748B"
+        android:pathData="M95,65 L180,85 L180,175 L95,185 Z" />
     <path
-        android:strokeColor="#162236"
-        android:strokeWidth="1"
-        android:pathData="M0,400 L360,400" />
-    <path
-        android:strokeColor="#162236"
-        android:strokeWidth="1"
-        android:pathData="M0,600 L360,600" />
+        android:fillColor="#FDE047"
+        android:fillAlpha="0.8"
+        android:pathData="M108,88 L125,92 L125,110 L108,106 Z M140,95 L158,99 L158,117 L140,113 Z" />
 
-    <!-- Glowing Blue Route Line -->
+    <!-- Right Buildings -->
     <path
-        android:strokeColor="#2563EB"
-        android:strokeAlpha="0.4"
+        android:fillColor="#334155"
+        android:pathData="M265,50 L400,20 L400,205 L265,180 Z" />
+    <path
+        android:fillColor="#FDE68A"
+        android:pathData="M285,80 L315,74 L315,102 L285,108 Z M335,70 L370,62 L370,92 L335,100 Z M285,125 L315,120 L315,148 L285,153 Z M335,116 L370,108 L370,138 L335,146 Z" />
+
+    <!-- Sidewalk & Asphalt Road -->
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M0,195 L140,170 L260,170 L400,195 L400,260 L0,260 Z" />
+    <path
+        android:fillColor="#334155"
+        android:pathData="M85,260 L155,172 L245,172 L345,260 Z" />
+
+    <!-- Glowing Green Safe Route Path -->
+    <path
+        android:fillColor="#10B981"
+        android:fillAlpha="0.35"
+        android:pathData="M135,260 Q175,235 165,215 Q155,198 195,188 Q220,182 200,172 L212,172 Q235,184 205,192 Q170,202 180,218 Q192,238 155,260 Z" />
+    <path
+        android:strokeColor="#34D399"
         android:strokeWidth="3"
-        android:pathData="M0,170 L85,170 L85,240 L255,240 L255,195" />
+        android:pathData="M145,260 Q182,236 172,216 Q162,200 200,190 Q225,183 206,172" />
 
-    <!-- Glowing Emerald Route Line -->
+    <!-- Glowing Footprints -->
     <path
-        android:strokeColor="#10B981"
-        android:strokeAlpha="0.6"
-        android:strokeWidth="3.5"
-        android:pathData="M360,70 L300,70 L300,210 L255,210" />
+        android:fillColor="#6EE7B7"
+        android:pathData="M235,242 a6,4 0 1,0 12,0 a6,4 0 1,0 -12,0 M255,235 a6,4 0 1,0 12,0 a6,4 0 1,0 -12,0" />
 
-    <!-- Bottom Glowing Emerald Path -->
+    <!-- Streetlights + Warm Light Halos -->
     <path
-        android:strokeColor="#10B981"
-        android:strokeAlpha="0.45"
-        android:strokeWidth="3"
-        android:pathData="M95,520 L95,600 L225,600 L225,520" />
+        android:fillColor="#FEF08A"
+        android:fillAlpha="0.3"
+        android:pathData="M78,95 a32,32 0 1,0 64,0 a32,32 0 1,0 -64,0" />
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M108,95 L112,95 L112,215 L108,215 Z" />
+    <path
+        android:fillColor="#FEF08A"
+        android:pathData="M103,85 L117,85 L114,98 L106,98 Z" />
+
+    <path
+        android:fillColor="#FEF08A"
+        android:fillAlpha="0.25"
+        android:pathData="M262,115 a24,24 0 1,0 48,0 a24,24 0 1,0 -48,0" />
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M284,115 L288,115 L288,195 L284,195 Z" />
+    <path
+        android:fillColor="#FEF08A"
+        android:pathData="M280,108 L292,108 L290,117 L282,117 Z" />
+
+    <!-- Green Trees -->
+    <path
+        android:fillColor="#15803D"
+        android:pathData="M135,130 a22,22 0 1,0 44,0 a22,22 0 1,0 -44,0 M220,135 a20,20 0 1,0 40,0 a20,20 0 1,0 -40,0" />
+
+    <!-- Walking Person in Yellow Jacket -->
+    <path
+        android:strokeColor="#1E3A8A"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:pathData="M150,205 L142,232 M156,205 L166,230" />
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M145,176 L161,176 L163,206 L143,206 Z" />
+    <path
+        android:fillColor="#FDE68A"
+        android:pathData="M146,164 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0" />
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M146,162 Q153,153 160,162 Z" />
+
 </vector>
